@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUP Law 11th Batch | Bangladesh University of Professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --primary: #0A2540;
+            --accent: #C5A05B;
+            --dark: #0A2540;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0A2540 0%, #1E3A5F 100%);
+        }
+        
+        .navbar {
+            backdrop-filter: blur(12px);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(10 37 64);
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: #C5A05B;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #C5A05B var(--scroll), transparent var(--scroll));
+            z-index: 50;
+        }
+        
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="tail-container">
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress" class="scroll-progress w-0"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar bg-[#0A2540]/95 border-b border-[#C5A05B]/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#C5A05B] rounded-2xl flex items-center justify-center text-[#0A2540] text-2xl font-bold shadow-inner">⚖️</div>
+                <div>
+                    <h1 class="heading-font text-2xl font-bold text-white tracking-tighter">BUP LAW</h1>
+                    <p class="text-[#C5A05B] text-xs -mt-1 font-medium">11TH BATCH • 2026</p>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="hidden md:flex items-center gap-8 text-white font-medium">
+                <a href="#home" onclick="smoothScrollTo('home')" class="hover:text-[#C5A05B] flex items-center gap-1">
+                    <i class="fas fa-home"></i> HOME
+                </a>
+                <a href="#about" onclick="smoothScrollTo('about')" class="hover:text-[#C5A05B]">ABOUT</a>
+                <a href="#section-a" onclick="smoothScrollTo('section-a')" class="hover:text-[#C5A05B]">SECTION A</a>
+                <a href="#section-b" onclick="smoothScrollTo('section-b')" class="hover:text-[#C5A05B]">SECTION B</a>
+                <a href="#quotations" onclick="smoothScrollTo('quotations')" class="hover:text-[#C5A05B]">WISDOM</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://bup.edu.bd" target="_blank" 
+                   class="px-5 py-2.5 bg-white/10 hover:bg-[#C5A05B] hover:text-[#0A2540] text-white text-sm font-semibold rounded-2xl border border-white/20 flex items-center gap-2">
+                    <i class="fas fa-university"></i>
+                    OFFICIAL BUP
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 bg-white/10 hover:bg-[#C5A05B] hover:text-[#0A2540] text-white rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fas fa-bars" id="mobileIcon"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#0A2540] border-t border-[#C5A05B]/20 px-6 py-4">
+            <div class="flex flex-col gap-4 text-white">
+                <a href="#home" onclick="smoothScrollTo('home');toggleMobileMenu()" class="py-3 px-4 hover:bg-white/10 rounded-2xl flex items-center gap-3">🏠 HOME</a>
+                <a href="#about" onclick="smoothScrollTo('about');toggleMobileMenu()" class="py-3 px-4 hover:bg-white/10 rounded-2xl">ABOUT THE BATCH</a>
+                <a href="#section-a" onclick="smoothScrollTo('section-a');toggleMobileMenu()" class="py-3 px-4 hover:bg-white/10 rounded-2xl">SECTION A</a>
+                <a href="#section-b" onclick="smoothScrollTo('section-b');toggleMobileMenu()" class="py-3 px-4 hover:bg-white/10 rounded-2xl">SECTION B</a>
+                <a href="#quotations" onclick="smoothScrollTo('quotations');toggleMobileMenu()" class="py-3 px-4 hover:bg-white/10 rounded-2xl">LEGAL WISDOM</a>
+                <div class="pt-4 border-t border-white/10">
+                    <p class="text-xs text-[#C5A05B] mb-2">BANGLADESH UNIVERSITY OF PROFESSIONALS</p>
+                    <p class="text-sm">Department of Law • 11th Batch</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(at_top_right,#C5A05B10_0%,transparent_70%)]"></div>
+        
+        <!-- Floating Law Icons -->
+        <div class="absolute top-20 left-10 text-6xl opacity-10 animate-float">⚖️</div>
+        <div class="absolute bottom-40 right-20 text-6xl opacity-10 animate-float-delay">📜</div>
+        <div class="absolute top-1/3 right-1/4 text-6xl opacity-10 animate-float">🏛️</div>
+        
+        <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 fade-in">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-6 py-2 rounded-3xl border border-[#C5A05B]/30">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A05B] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#C5A05B]"></span>
+                    </span>
+                    OFFICIALLY RECOGNISED • BUP LAW
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl font-bold text-white leading-none tracking-tighter">
+                    BUP LAW<br>11TH BATCH
+                </h1>
+                
+                <p class="text-2xl text-[#C5A05B] max-w-md">Forging Tomorrow's Legal Leaders</p>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="smoothScrollTo('section-b')" 
+                            class="px-8 py-4 bg-[#C5A05B] hover:bg-white text-[#0A2540] font-semibold text-lg rounded-3xl flex items-center gap-3 shadow-2xl shadow-[#C5A05B]/50">
+                        <i class="fas fa-users"></i>
+                        MEET SECTION B
+                    </button>
+                    <button onclick="smoothScrollTo('section-a')" 
+                            class="px-8 py-4 border-2 border-white text-white hover:bg-white hover:text-[#0A2540] font-semibold text-lg rounded-3xl flex items-center gap-3">
+                        EXPLORE SECTION A
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 text-white/80 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <p class="font-medium">Department of Law</p>
+                            <p class="text-xs">Bangladesh University of Professionals</p>
+                        </div>
+                    </div>
+                    <div class="h-10 w-px bg-white/30"></div>
+                    <p class="text-xs leading-tight">ESTD. 2015<br>NOW SHAPING THE 11TH BATCH</p>
+                </div>
+            </div>
+            
+            <!-- Right side visual -->
+            <div class="relative hidden md:block">
+                <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <div class="text-[#C5A05B] text-sm font-medium">CLASS OF 2026</div>
+                            <h3 class="heading-font text-4xl text-white">Future Advocates of Justice</h3>
+                        </div>
+                        <div class="text-7xl">🇧🇩</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <i class="fas fa-gavel text-3xl text-[#C5A05B] mb-2"></i>
+                            <p class="text-xs font-medium text-white">MOOT COURT CHAMPIONS</p>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <i class="fas fa-balance-scale text-3xl text-[#C5A05B] mb-2"></i>
+                            <p class="text-xs font-medium text-white">RESEARCH LEADERS</p>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <i class="fas fa-landmark text-3xl text-[#C5A05B] mb-2"></i>
+                            <p class="text-xs font-medium text-white">LEGAL INNOVATORS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center text-white/70 text-sm flex items-center justify-center gap-2">
+                        <div class="flex-1 h-px bg-white/30"></div>
+                        INSPIRED BY BUP LAW DEPARTMENT
+                        <div class="flex-1 h-px bg-white/30"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-white/60 text-xs">
+            <p class="mb-2 tracking-[2px]">SCROLL FOR JUSTICE</p>
+            <i class="fas fa-chevron-down animate-bounce text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <div class="section-header">
+                        <span class="text-[#C5A05B] text-sm font-semibold tracking-[1px]">BANGLADESH UNIVERSITY OF PROFESSIONALS</span>
+                        <h2 class="heading-font text-5xl font-bold text-[#0A2540] mt-2">Department of Law • 11th Batch</h2>
+                    </div>
+                    
+                    <div class="mt-8 text-lg text-gray-700 leading-relaxed">
+                        <p class="mb-6">Established in 2015, the Department of Law at BUP continues its proud legacy of excellence in legal education. The 11th Batch stands as a testament to the department’s commitment to producing competent, ethical, and innovative legal professionals ready to serve the nation and the global community.</p>
+                        
+                        <div class="flex flex-wrap gap-8">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-book-open text-4xl text-[#C5A05B]"></i>
+                                <div>
+                                    <h4 class="font-semibold">LL.B. (Hons)</h4>
+                                    <p class="text-sm text-gray-600">Four-year rigorous undergraduate program combining theory and practice.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-users-rectangle text-4xl text-[#C5A05B]"></i>
+                                <div>
+                                    <h4 class="font-semibold">BUP Law & Moot Court Club</h4>
+                                    <p class="text-sm text-gray-600">National & international mooting excellence.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-trophy text-4xl text-[#C5A05B]"></i>
+                                <div>
+                                    <h4 class="font-semibold">Research & Innovation</h4>
+                                    <p class="text-sm text-gray-600">Leading legal research for Bangladesh and beyond.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-5 bg-[#0A2540] text-white rounded-3xl p-10">
+                    <h3 class="text-[#C5A05B] text-sm mb-2">OUR MISSION</h3>
+                    <p class="text-3xl leading-tight heading-font">To cultivate legal minds who uphold justice, integrity, and professional excellence in service of the nation.</p>
+                    <div class="mt-12 flex justify-end">
+                        <div class="text-right">
+                            <p class="text-xs uppercase tracking-widest">— Department of Law, BUP</p>
+                            <p class="text-sm">Mirpur Cantonment, Dhaka</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION A -->
+    <section id="section-a" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="px-4 py-1 bg-[#0A2540] text-white text-sm rounded-3xl">SECTION A</span>
+                    <h2 class="heading-font text-5xl font-bold text-[#0A2540] mt-3">The Visionaries</h2>
+                </div>
+                <p class="text-gray-500 max-w-xs text-right">Standing from right to left &amp; sitting from left to right — the leaders who shape our batch identity.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Standing Group -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm">
+                    <h3 class="font-semibold mb-6 flex items-center gap-3 text-[#0A2540]">
+                        <span class="text-2xl">👥</span>
+                        STANDING (Right to Left)
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-4 text-gray-700">
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Faiyaz</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Shuvo</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Jihad</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Daiyan</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Siyam</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Abonto</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Nazia</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Meem</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Urmy</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Irtiza</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Mazuza</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Jessica</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Nowrin</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Shoshi</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Labiba (left)</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Bristy</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Rubaiya</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Humayra</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Khatija</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Khadija</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Nafiza</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Konika</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Ayesha (left)</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Ilma</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Tabassum</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Shereya</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Adrita</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Samiha</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Sinha</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Habiba</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Arifin</div>
+                    </div>
+                </div>
+                
+                <!-- Sitting Group -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm">
+                    <h3 class="font-semibold mb-6 flex items-center gap-3 text-[#0A2540]">
+                        <span class="text-2xl">🪑</span>
+                        SITTING (Left to Right)
+                    </h3>
+                    <div class="grid grid-cols-2 gap-y-4 text-gray-700">
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Adnan</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Hridoy</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Rouf</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Rafid</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Riyad</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Likhon</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Rafii</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Rezowan</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Arman (lilbro)</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Rabbi</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Akib</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Fahim</div>
+                        <div class="flex items-center gap-3"><i class="fas fa-user text-[#C5A05B]"></i> Plabon</div>
+                        
+                        <div class="col-span-2 border-t pt-6 mt-4">
+                            <p class="text-sm font-medium text-[#C5A05B] mb-4">ADDITIONAL MEMBERS</p>
+                            <div class="flex flex-wrap gap-x-8 gap-y-3">
+                                <div>Sadia</div>
+                                <div>Nazia</div>
+                                <div>Meem</div>
+                                <div>Jawad</div>
+                                <div>Siyam</div>
+                                <div>Shreya</div>
+                                <div>Shabnaj</div>
+                                <div>Sinha</div>
+                                <div>Saima</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION B -->
+    <section id="section-b" class="py-20 bg-[#0A2540] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="px-4 py-1 bg-[#C5A05B] text-[#0A2540] text-sm rounded-3xl">SECTION B</span>
+                    <h2 class="heading-font text-5xl font-bold text-white mt-3">The Guardians of Justice</h2>
+                </div>
+                <p class="text-white/70 max-w-xs">54 brilliant minds • Ready to serve the rule of law</p>
+            </div>
+            
+            <div class="student-grid">
+                <!-- Student cards will be generated via JS for cleanliness -->
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTATIONS SECTION -->
+    <section id="quotations" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="section-header mx-auto mb-16 heading-font text-5xl font-bold text-[#0A2540]">Legal Wisdom for the 11th Batch</h2>
+            
+            <div class="space-y-16">
+                <!-- Quote 1 -->
+                <div class="fade-in">
+                    <div class="text-7xl text-[#C5A05B] mb-6">“</div>
+                    <p class="text-3xl leading-tight text-gray-800 italic">"The end of law is not to abolish or restrain, but to preserve and enlarge freedom. For in all the states of created beings, capable of laws, where there is no law, there is no freedom."</p>
+                    <div class="mt-8 flex justify-center items-center gap-4">
+                        <div class="h-px w-12 bg-[#C5A05B]"></div>
+                        <p class="font-medium text-[#0A2540]">— John Locke</p>
+                        <div class="h-px w-12 bg-[#C5A05B]"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Second Treatise of Government</p>
+                </div>
+                
+                <!-- Quote 2 -->
+                <div class="fade-in">
+                    <div class="text-7xl text-[#C5A05B] mb-6">“</div>
+                    <p class="text-3xl leading-tight text-gray-800 italic">"Justice is the constant and perpetual will to render to every man his due."</p>
+                    <div class="mt-8 flex justify-center items-center gap-4">
+                        <div class="h-px w-12 bg-[#C5A05B]"></div>
+                        <p class="font-medium text-[#0A2540]">— Justinian I</p>
+                        <div class="h-px w-12 bg-[#C5A05B]"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Corpus Juris Civilis</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-[#C5A05B] text-sm font-medium flex items-center justify-center gap-2">
+                <i class="fas fa-gavel"></i>
+                MAY THESE WORDS GUIDE YOUR JOURNEY AS FUTURE LEGAL PROFESSIONALS
+                <i class="fas fa-gavel"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0A2540] text-white/80 py-12">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-8">
+            <div class="md:col-span-4">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 bg-[#C5A05B] rounded-2xl flex items-center justify-center text-[#0A2540]">⚖️</div>
+                    <h3 class="heading-font text-3xl font-bold text-white">BUP LAW 11</h3>
+                </div>
+                <p class="text-sm">Proud students of the Department of Law, Bangladesh University of Professionals.</p>
+                <p class="mt-6 text-xs">© 2026 BUP Law 11th Batch • All Rights Reserved</p>
+            </div>
+            
+            <div class="md:col-span-2">
+                <p class="uppercase text-xs tracking-widest mb-4 text-[#C5A05B]">Quick Links</p>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="https://bup.edu.bd/department_home/16" target="_blank" class="hover:text-white">Official Law Department</a></li>
+                    <li><a href="#" class="hover:text-white">BUP Moot Court Club</a></li>
+                    <li><a href="#" class="hover:text-white">Alumni Portal</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-2">
+                <p class="uppercase text-xs tracking-widest mb-4 text-[#C5A05B]">Contact Batch</p>
+                <p class="text-sm">Mirpur Cantonment, Dhaka-1216</p>
+                <p class="text-sm mt-1">law11@bup.edu.bd</p>
+            </div>
+            
+            <div class="md:col-span-4 text-right text-xs">
+                <p class="mb-2">Designed with ❤️ by your Law Teacher</p>
+                <p class="text-[#C5A05B]">Professional • Animated • Modern</p>
+                <div class="flex justify-end gap-6 mt-6 text-2xl">
+                    <i class="fab fa-linkedin hover:text-[#C5A05B]"></i>
+                    <i class="fab fa-facebook hover:text-[#C5A05B]"></i>
+                    <i class="fab fa-instagram hover:text-[#C5A05B]"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script initialization
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {},
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            const icon = document.getElementById('mobileIcon')
+            menu.classList.toggle('hidden')
+            icon.classList.toggle('fa-bars')
+            icon.classList.toggle('fa-times')
+        }
+        
+        // Smooth scroll
+        function smoothScrollTo(section) {
+            const element = document.getElementById(section)
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+        
+        // Scroll progress bar
+        function setupScrollProgress() {
+            const progressBar = document.getElementById('scrollProgress')
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+                const scrollPercent = scrollTop / docHeight * 100
+                progressBar.style.setProperty('--scroll', `${scrollPercent}%`)
+            })
+        }
+        
+        // Generate Section B student cards dynamically
+        const sectionBStudents = [
+            { sl: 1, roll: "25429510018", name: "MD. ABU RAYHAN" },
+            { sl: 2, roll: "25429510034", name: "KABERI HALDER" },
+            { sl: 3, roll: "26429511006", name: "TASPIA BINTI ISLAM PRIONTY" },
+            { sl: 4, roll: "26429511008", name: "TASFIA ZAMAN" },
+            { sl: 5, roll: "26429511010", name: "MD. SHAH RIYER RAJ" },
+            { sl: 6, roll: "26429511014", name: "EKRAMUL HUQ ISHMAM" },
+            { sl: 7, roll: "26429511016", name: "ZARIN SABAH" },
+            { sl: 8, roll: "26429511018", name: "SHADMAN REZOWAN" },
+            { sl: 9, roll: "26429511020", name: "TABASSUM KADER MYSHA" },
+            { sl: 10, roll: "26429511022", name: "SARA AKBAR" },
+            { sl: 11, roll: "26429511024", name: "MOSFIK ZAMAN MIAH" },
+            { sl: 12, roll: "26429511026", name: "MD. MAHMUDUL HASAN" },
+            { sl: 13, roll: "26429511028", name: "TAHMIDA SANJIM" },
+            { sl: 14, roll: "26429511030", name: "MD. TAWFIQUR RAHMAN TALHA" },
+            { sl: 15, roll: "26429511034", name: "SHEIKH RIFAT" },
+            { sl: 16, roll: "26429511036", name: "MD. ABIR CHOWDHURY RAFIU" },
+            { sl: 17, roll: "26429511038", name: "ANJUMAN FERDOUSI TASFIA" },
+            { sl: 18, roll: "26429511040", name: "IMTIAZ UDDIN AHMED CHOWDHURY" },
+            { sl: 19, roll: "26429511042", name: "TAMASSUM TAHARAT" },
+            { sl: 20, roll: "26429511044", name: "MST. FATEMA JANNAT MAHI" },
+            { sl: 21, roll: "26429511048", name: "JARIF AL ARAF" },
+            { sl: 22, roll: "26429511050", name: "SIMU AKTER" },
+            { sl: 23, roll: "26429511052", name: "SAYED MOHAMMED NAIMUR RAHMAN" },
+            { sl: 24, roll: "26429511054", name: "MD. AKIBUL HASAN" },
+            { sl: 25, roll: "26429511056", name: "TASMIM ALAM OTHOY" },
+            { sl: 26, roll: "26429511058", name: "KHALID BIN HOSSAIN" },
+            { sl: 27, roll: "26429511060", name: "TAHSIN MOHAMMAD DIP" },
+            { sl: 28, roll: "26429511062", name: "MD. RIYAZ RABBI KALLOL" },
+            { sl: 29, roll: "26429511064", name: "TAYEBA TABASSUM" },
+            { sl: 30, roll: "26429511066", name: "ANGELINA CHING CHING" },
+            { sl: 31, roll: "26429511068", name: "MD. SHAHIN ALAM" },
+            { sl: 32, roll: "26429511070", name: "MD. JUBAYER SADIK" },
+            { sl: 33, roll: "26429511072", name: "SARA ANOWAR SIDDIKA" },
+            { sl: 34, roll: "26429511074", name: "TASHFIA NOOR DISHI" },
+            { sl: 35, roll: "26429511076", name: "SYEDA SADIA TASNIM" },
+            { sl: 36, roll: "26429511078", name: "MD. MUNTASHEER MAHMUD MURAD" },
+            { sl: 37, roll: "26429511080", name: "MAHZUJA MAHIRA" },
+            { sl: 38, roll: "26429511082", name: "AFIA JAHAN OYSHEE" },
+            { sl: 39, roll: "26429511084", name: "AFIA FARZANA JHUMA" },
+            { sl: 40, roll: "26429511086", name: "MST. NAURIN AZAD ATHAY" },
+            { sl: 41, roll: "26429511088", name: "NISHAT TASNIM" },
+            { sl: 42, roll: "26429511090", name: "FAHMI FAIROOZ" },
+            { sl: 43, roll: "26429511092", name: "SADIA ISLAM SHANTA" },
+            { sl: 44, roll: "26429511094", name: "METHILA FARJANA DOLA" },
+            { sl: 45, roll: "26429511096", name: "SABIKUN NAHAR" },
+            { sl: 46, roll: "26429511098", name: "RUPREKHA TASMI ESHA" },
+            { sl: 47, roll: "26429511102", name: "MAHMUDUL HASAN DIP" },
+            { sl: 48, roll: "26429511104", name: "RIFAT UL ALAM" },
+            { sl: 49, roll: "26429511106", name: "SHAMIA SHIRIN SHILA" },
+            { sl: 50, roll: "26429511108", name: "MD. ABDULLAH AL NOMAN SARKAR" },
+            { sl: 51, roll: "26429511110", name: "ZANNATUL FERDOWS HANIFA" },
+            { sl: 52, roll: "26429511114", name: "MD. NAYEM HASAN MARUF" },
+            { sl: 53, roll: "26429511116", name: "MD. SHAMSUDDIN AHMED" },
+            { sl: 54, roll: "26429511118", name: "SHANJANA AFROJA MITHI" }
+        ]
+        
+        function renderSectionB() {
+            const container = document.querySelector('#section-b .student-grid')
+            container.innerHTML = ''
+            
+            sectionBStudents.forEach(student => {
+                const cardHTML = `
+                <div class="card-hover bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 text-white hover:border-[#C5A05B]">
+                    <div class="flex justify-between items-start">
+                        <div class="text-xs font-mono bg-white/10 px-3 py-1 rounded-2xl">${student.sl}</div>
+                        <div class="text-[#C5A05B] text-xs font-medium">${student.roll}</div>
+                    </div>
+                    <h4 class="mt-6 text-xl font-semibold leading-tight">${student.name}</h4>
+                    <div class="mt-8 flex items-center justify-between text-xs">
+                        <span class="flex items-center gap-1"><i class="fas fa-phone"></i> Roll Verified</span>
+                        <span class="px-4 py-1 bg-[#C5A05B]/20 text-[#C5A05B] rounded-3xl">BUP LAW 11</span>
+                    </div>
+                </div>`
+                container.innerHTML += cardHTML
+            })
+        }
+        
+        // Animate elements on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in')
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = Math.random() * 300 + 'ms'
+                        entry.target.classList.add('animate-[fadeInUp_0.8s_ease_forwards]')
+                    }
+                })
+            }, { threshold: 0.2 })
+            
+            elements.forEach(el => observer.observe(el))
+        }
+        
+        // Main initialization
+        window.onload = function() {
+            initializeTailwind()
+            setupScrollProgress()
+            renderSectionB()
+            animateOnScroll()
+            
+            console.log('%c✅ BUP Law 11th Batch Website Ready! Professional, animated & modern design completed.', 'background:#C5A05B;color:#0A2540;font-weight:bold;padding:4px 8px;border-radius:4px')
+        }
+    </script>
+</body>
+</html>
